@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-dark: #1A0F0A;
+  --color-accent-gold: #C8922A;
+  --color-bg-cream: #F5EFE6;
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+
+/* Premium Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #1A0F0A;
+}
+::-webkit-scrollbar-thumb {
+  background: #C8922A;
+  border: 2px solid #1A0F0A;
+  border-radius: 8px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #e6ab3a;
+}
+
+/* Custom Highlight */
+::selection {
+  background-color: #C8922A;
+  color: #1A0F0A;
+}
+
+html, body {
+  background-color: #F5EFE6;
+  color: #1A0F0A;
+  font-family: "Inter", system-ui, sans-serif;
+  overflow-x: hidden;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: auto; /* Handled smoothly by Lenis */
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+/* Helper Utilities */
+.glass-card {
+  background: rgba(26, 15, 10, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(200, 146, 42, 0.15);
+}
+
+.text-stroke-gold {
+  -webkit-text-stroke: 1px #C8922A;
+  color: transparent;
+}
+
+/* Active links glow and smooth lines */
+.nav-link-underline {
+  position: relative;
+}
+.nav-link-underline::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  transform: scaleX(0);
+  height: 2px;
+  bottom: -4px;
+  left: 0;
+  background-color: #C8922A;
+  transform-origin: bottom right;
+  transition: transform 0.3s ease-out;
+}
+.nav-link-underline:hover::after {
+  transform: scaleX(1);
+  transform-origin: bottom left;
+}
+
+/* Lenis Custom Styles */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
